@@ -1,0 +1,20 @@
+=== Task 1: Function Overloading (bill) ===
+Room 100 | Guest: Aarav | Nights: 2
+bill(2000)         = 4000
+bill(2000, 10)     = 3600
+bill(2000, 10, 12) = 4032
+
+=== Task 2: Direct tariff() Calls ===
+Room         (100): 1000
+StandardRoom (101, breakfast=true):  1700
+DeluxeRoom   (201, ac_charge=400):   2900
+SuiteRoom    (301, has_lounge=true): 4500
+
+=== Task 3: Polymorphic Loop via Room* rooms[6] ===
+rooms[0] -> Room 101 (Priya) tariff: 1700
+rooms[1] -> Room 102 (Vikram) tariff: 1500
+rooms[2] -> Room 201 (Rohan) tariff: 2900
+rooms[3] -> Room 202 (Meera) tariff: 3100
+rooms[4] -> Room 301 (Ananya) tariff: 4500
+rooms[5] -> Room 302 (Kabir) tariff: 4000
+Total daily income: 17700
