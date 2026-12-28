@@ -1,0 +1,240 @@
+<mxfile host="app.diagrams.net" modified="2026-12-28T15:00:00.000Z" agent="Antigravity" version="24.7.17" type="device">
+  <diagram id="procedural-vs-object-diagram" name="Procedural vs Object">
+    <mxGraphModel dx="1420" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1500" pageHeight="920" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- Title Banner -->
+        <mxCell id="title" value="Society Maintenance Register: Procedural (C) vs Object-Oriented (C++)" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=0;strokeColor=none;fillColor=none;fontSize=22;fontStyle=1;fontColor=#1a1a2e;" vertex="1" parent="1">
+          <mxGeometry x="80" y="20" width="1340" height="40" as="geometry" />
+        </mxCell>
+
+        <!-- Vertical Divider -->
+        <mxCell id="divider" value="" style="endArrow=none;dashed=1;dashPattern=8 6;strokeWidth=2;strokeColor=#94a3b8;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="730" y="80" as="sourcePoint" />
+            <mxPoint x="730" y="880" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- ==================== LEFT SIDE: PROCEDURAL (C) ==================== -->
+        <mxCell id="left-container" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff5f5;strokeColor=#dc2626;strokeWidth=2;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="30" y="80" width="670" height="800" as="geometry" />
+        </mxCell>
+
+        <mxCell id="left-title" value="LEFT: Procedural Style (C) — Shared Global Arrays" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dc2626;strokeColor=#991b1b;fontColor=#ffffff;fontSize=15;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="60" y="100" width="610" height="40" as="geometry" />
+        </mxCell>
+
+        <!-- Global Arrays Group Box -->
+        <mxCell id="global-box" value="GLOBAL SCOPE (Unprotected Data — Accessible to Every Function)" style="rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;spacingTop=8;fillColor=#fee2e2;strokeColor=#b91c1c;strokeWidth=2;fontSize=12;fontStyle=1;fontColor=#7f1d1d;" vertex="1" parent="1">
+          <mxGeometry x="60" y="165" width="610" height="235" as="geometry" />
+        </mxCell>
+
+        <!-- Global Array 1: flat_numbers -->
+        <mxCell id="arr-flat" value="&lt;b&gt;int flat_numbers[5]&lt;/b&gt;&#10;{ 101, 102, 103, 104, 105 }" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#dc2626;strokeWidth=1.5;fontSize=12;fontColor=#1f2937;" vertex="1" parent="1">
+          <mxGeometry x="90" y="210" width="550" height="48" as="geometry" />
+        </mxCell>
+
+        <!-- Global Array 2: owner_names -->
+        <mxCell id="arr-owner" value="&lt;b&gt;char owner_names[5][30]&lt;/b&gt;&#10;{ &quot;Aarav&quot;, &quot;Priya&quot;, &quot;Rohan&quot;, &quot;Meera&quot;, &quot;Kabir&quot; }" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#dc2626;strokeWidth=1.5;fontSize=12;fontColor=#1f2937;" vertex="1" parent="1">
+          <mxGeometry x="90" y="272" width="550" height="48" as="geometry" />
+        </mxCell>
+
+        <!-- Global Array 3: dues -->
+        <mxCell id="arr-dues" value="&lt;b&gt;int dues[5]&lt;/b&gt;&#10;{ 1200, 1500, 800, 2500, 3000 }  (in Rs.)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fecaca;strokeColor=#b91c1c;strokeWidth=2;fontSize=12;fontColor=#7f1d1d;" vertex="1" parent="1">
+          <mxGeometry x="90" y="334" width="550" height="48" as="geometry" />
+        </mxCell>
+
+        <!-- Functions Row (Left Side) -->
+        <mxCell id="fn-show" value="&lt;b&gt;show_all()&lt;/b&gt;&#10;Reads all 3 arrays&#10;and prints register" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dbeafe;strokeColor=#1d4ed8;strokeWidth=2;fontSize=12;fontColor=#1e3a8a;" vertex="1" parent="1">
+          <mxGeometry x="65" y="575" width="145" height="85" as="geometry" />
+        </mxCell>
+
+        <mxCell id="fn-pay" value="&lt;b&gt;pay_due(index, amount)&lt;/b&gt;&#10;Reads flat_numbers &amp; owner_names;&#10;reduces dues[index]" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dbeafe;strokeColor=#1d4ed8;strokeWidth=2;fontSize=12;fontColor=#1e3a8a;" vertex="1" parent="1">
+          <mxGeometry x="225" y="575" width="160" height="85" as="geometry" />
+        </mxCell>
+
+        <mxCell id="fn-bad" value="&lt;b&gt;bad_discount()&lt;/b&gt;&#10;NO parameters!&#10;Sets ALL dues[i] = 0" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fef3c7;strokeColor=#d97706;strokeWidth=2;fontSize=12;fontColor=#92400e;" vertex="1" parent="1">
+          <mxGeometry x="400" y="575" width="140" height="85" as="geometry" />
+        </mxCell>
+
+        <mxCell id="fn-main" value="&lt;b&gt;main()&lt;/b&gt;&#10;Directly edits:&#10;dues[2] = -999" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fee2e2;strokeColor=#dc2626;strokeWidth=2;fontSize=12;fontColor=#991b1b;" vertex="1" parent="1">
+          <mxGeometry x="555" y="575" width="120" height="85" as="geometry" />
+        </mxCell>
+
+        <!-- Arrows from EVERY function to the global arrays it touches (ALL labeled with function name) -->
+        <!-- show_all() -> flat_numbers -->
+        <mxCell id="e-show-flat" value="show_all()" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#1d4ed8;strokeWidth=1.8;fontSize=10;fontStyle=1;fontColor=#1e3a8a;labelBackgroundColor=#fff5f5;endArrow=block;endFill=1;entryX=0;entryY=0.5;exitX=0.15;exitY=0;" edge="1" parent="1" source="fn-show" target="arr-flat">
+          <mxGeometry x="-0.15" relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="87" y="520" />
+              <mxPoint x="50" y="520" />
+              <mxPoint x="50" y="234" />
+            </Array>
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- show_all() -> owner_names -->
+        <mxCell id="e-show-owner" value="show_all()" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#1d4ed8;strokeWidth=1.8;fontSize=10;fontStyle=1;fontColor=#1e3a8a;labelBackgroundColor=#fff5f5;endArrow=block;endFill=1;entryX=0;entryY=0.5;exitX=0.4;exitY=0;" edge="1" parent="1" source="fn-show" target="arr-owner">
+          <mxGeometry x="-0.1" relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="123" y="490" />
+              <mxPoint x="70" y="490" />
+              <mxPoint x="70" y="296" />
+            </Array>
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- show_all() -> dues -->
+        <mxCell id="e-show-dues" value="show_all()" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#1d4ed8;strokeWidth=1.8;fontSize=10;fontStyle=1;fontColor=#1e3a8a;labelBackgroundColor=#fff5f5;endArrow=block;endFill=1;entryX=0.14;entryY=1;exitX=0.7;exitY=0;" edge="1" parent="1" source="fn-show" target="arr-dues">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- pay_due() -> flat_numbers -->
+        <mxCell id="e-pay-flat" value="pay_due()" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#2563eb;strokeWidth=1.8;fontSize=10;fontStyle=1;fontColor=#1e40af;labelBackgroundColor=#fff5f5;endArrow=block;endFill=1;entryX=1;entryY=0.5;exitX=0.2;exitY=0;" edge="1" parent="1" source="fn-pay" target="arr-flat">
+          <mxGeometry x="0.35" relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="257" y="435" />
+              <mxPoint x="685" y="435" />
+              <mxPoint x="685" y="234" />
+            </Array>
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- pay_due() -> owner_names -->
+        <mxCell id="e-pay-owner" value="pay_due()" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#2563eb;strokeWidth=1.8;fontSize=10;fontStyle=1;fontColor=#1e40af;labelBackgroundColor=#fff5f5;endArrow=block;endFill=1;entryX=1;entryY=0.5;exitX=0.5;exitY=0;" edge="1" parent="1" source="fn-pay" target="arr-owner">
+          <mxGeometry x="0.35" relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="305" y="460" />
+              <mxPoint x="665" y="460" />
+              <mxPoint x="665" y="296" />
+            </Array>
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- pay_due() -> dues -->
+        <mxCell id="e-pay-dues" value="pay_due()" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#2563eb;strokeWidth=2;fontSize=10;fontStyle=1;fontColor=#1e40af;labelBackgroundColor=#fff5f5;endArrow=block;endFill=1;entryX=0.48;entryY=1;exitX=0.8;exitY=0;" edge="1" parent="1" source="fn-pay" target="arr-dues">
+          <mxGeometry x="-0.15" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- bad_discount() -> dues -->
+        <mxCell id="e-bad-dues" value="bad_discount()" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#d97706;strokeWidth=2.2;fontSize=10;fontStyle=1;fontColor=#92400e;labelBackgroundColor=#fff5f5;endArrow=block;endFill=1;entryX=0.69;entryY=1;exitX=0.5;exitY=0;" edge="1" parent="1" source="fn-bad" target="arr-dues">
+          <mxGeometry x="-0.25" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- main() -> dues -->
+        <mxCell id="e-main-dues" value="main()" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#dc2626;strokeWidth=2.2;fontSize=10;fontStyle=1;fontColor=#991b1b;labelBackgroundColor=#fff5f5;endArrow=block;endFill=1;entryX=0.92;entryY=1;exitX=0.5;exitY=0;" edge="1" parent="1" source="fn-main" target="arr-dues">
+          <mxGeometry x="-0.3" relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="615" y="510" />
+              <mxPoint x="596" y="510" />
+            </Array>
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Warning Callout (Left Side) -->
+        <mxCell id="left-note" value="&lt;b&gt;Problem (No Encapsulation):&lt;/b&gt;&#10;• Data and functions are separated.&#10;• Any function — even &lt;b&gt;bad_discount()&lt;/b&gt; with no parameters — can wipe &lt;b&gt;dues[]&lt;/b&gt;.&#10;• &lt;b&gt;main()&lt;/b&gt; can set &lt;b&gt;dues[2] = -999&lt;/b&gt; with zero validation.&#10;• One flat's data is scattered across three separate arrays." style="rounded=1;whiteSpace=wrap;html=1;align=left;spacingLeft=14;spacingRight=10;fillColor=#fee2e2;strokeColor=#dc2626;strokeWidth=1.5;fontSize=12;fontColor=#7f1d1d;" vertex="1" parent="1">
+          <mxGeometry x="60" y="710" width="610" height="135" as="geometry" />
+        </mxCell>
+
+        <!-- ==================== RIGHT SIDE: OOP (C++) ==================== -->
+        <mxCell id="right-container" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f0fdf4;strokeColor=#16a34a;strokeWidth=2;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="760" y="80" width="710" height="800" as="geometry" />
+        </mxCell>
+
+        <mxCell id="right-title" value="RIGHT: Object-Oriented Style (C++) — 5 Encapsulated Flat Objects" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#16a34a;strokeColor=#166534;fontColor=#ffffff;fontSize=15;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="790" y="100" width="650" height="40" as="geometry" />
+        </mxCell>
+
+        <!-- Flat Box 1 -->
+        <mxCell id="obj-1" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#15803d;strokeWidth=2.5;" vertex="1" parent="1">
+          <mxGeometry x="795" y="170" width="305" height="150" as="geometry" />
+        </mxCell>
+        <mxCell id="obj-1-hdr" value="Flat (flat1)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#15803d;strokeColor=#14532d;fontColor=#ffffff;fontSize=13;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="795" y="170" width="305" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="obj-1-data" value="private Data:&#10;  flat_number = 101&#10;  owner_name  = &quot;Aarav&quot;&#10;  due         = 1200" style="text;html=1;align=left;verticalAlign=top;spacingLeft=10;spacingTop=4;fillColor=#dcfce7;strokeColor=#86efac;fontSize=11;fontFamily=Courier New;fontColor=#14532d;" vertex="1" parent="1">
+          <mxGeometry x="807" y="208" width="281" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="obj-1-fn" value="public Functions:&#10;  + pay_due(amount)   + show()" style="text;html=1;align=left;verticalAlign=top;spacingLeft=10;spacingTop=4;fillColor=#eff6ff;strokeColor=#93c5fd;fontSize=11;fontFamily=Courier New;fontColor=#1e3a8a;" vertex="1" parent="1">
+          <mxGeometry x="807" y="272" width="281" height="38" as="geometry" />
+        </mxCell>
+
+        <!-- Flat Box 2 -->
+        <mxCell id="obj-2" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#15803d;strokeWidth=2.5;" vertex="1" parent="1">
+          <mxGeometry x="1130" y="170" width="305" height="150" as="geometry" />
+        </mxCell>
+        <mxCell id="obj-2-hdr" value="Flat (flat2)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#15803d;strokeColor=#14532d;fontColor=#ffffff;fontSize=13;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1130" y="170" width="305" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="obj-2-data" value="private Data:&#10;  flat_number = 102&#10;  owner_name  = &quot;Priya&quot;&#10;  due         = 1500" style="text;html=1;align=left;verticalAlign=top;spacingLeft=10;spacingTop=4;fillColor=#dcfce7;strokeColor=#86efac;fontSize=11;fontFamily=Courier New;fontColor=#14532d;" vertex="1" parent="1">
+          <mxGeometry x="1142" y="208" width="281" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="obj-2-fn" value="public Functions:&#10;  + pay_due(amount)   + show()" style="text;html=1;align=left;verticalAlign=top;spacingLeft=10;spacingTop=4;fillColor=#eff6ff;strokeColor=#93c5fd;fontSize=11;fontFamily=Courier New;fontColor=#1e3a8a;" vertex="1" parent="1">
+          <mxGeometry x="1142" y="272" width="281" height="38" as="geometry" />
+        </mxCell>
+
+        <!-- Flat Box 3 -->
+        <mxCell id="obj-3" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#15803d;strokeWidth=2.5;" vertex="1" parent="1">
+          <mxGeometry x="795" y="345" width="305" height="150" as="geometry" />
+        </mxCell>
+        <mxCell id="obj-3-hdr" value="Flat (flat3)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#15803d;strokeColor=#14532d;fontColor=#ffffff;fontSize=13;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="795" y="345" width="305" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="obj-3-data" value="private Data:&#10;  flat_number = 103&#10;  owner_name  = &quot;Rohan&quot;&#10;  due         = 800" style="text;html=1;align=left;verticalAlign=top;spacingLeft=10;spacingTop=4;fillColor=#dcfce7;strokeColor=#86efac;fontSize=11;fontFamily=Courier New;fontColor=#14532d;" vertex="1" parent="1">
+          <mxGeometry x="807" y="383" width="281" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="obj-3-fn" value="public Functions:&#10;  + pay_due(amount)   + show()" style="text;html=1;align=left;verticalAlign=top;spacingLeft=10;spacingTop=4;fillColor=#eff6ff;strokeColor=#93c5fd;fontSize=11;fontFamily=Courier New;fontColor=#1e3a8a;" vertex="1" parent="1">
+          <mxGeometry x="807" y="447" width="281" height="38" as="geometry" />
+        </mxCell>
+
+        <!-- Flat Box 4 -->
+        <mxCell id="obj-4" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#15803d;strokeWidth=2.5;" vertex="1" parent="1">
+          <mxGeometry x="1130" y="345" width="305" height="150" as="geometry" />
+        </mxCell>
+        <mxCell id="obj-4-hdr" value="Flat (flat4)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#15803d;strokeColor=#14532d;fontColor=#ffffff;fontSize=13;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1130" y="345" width="305" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="obj-4-data" value="private Data:&#10;  flat_number = 104&#10;  owner_name  = &quot;Meera&quot;&#10;  due         = 2500" style="text;html=1;align=left;verticalAlign=top;spacingLeft=10;spacingTop=4;fillColor=#dcfce7;strokeColor=#86efac;fontSize=11;fontFamily=Courier New;fontColor=#14532d;" vertex="1" parent="1">
+          <mxGeometry x="1142" y="383" width="281" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="obj-4-fn" value="public Functions:&#10;  + pay_due(amount)   + show()" style="text;html=1;align=left;verticalAlign=top;spacingLeft=10;spacingTop=4;fillColor=#eff6ff;strokeColor=#93c5fd;fontSize=11;fontFamily=Courier New;fontColor=#1e3a8a;" vertex="1" parent="1">
+          <mxGeometry x="1142" y="447" width="281" height="38" as="geometry" />
+        </mxCell>
+
+        <!-- Flat Box 5 (centered) -->
+        <mxCell id="obj-5" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#15803d;strokeWidth=2.5;" vertex="1" parent="1">
+          <mxGeometry x="962" y="520" width="305" height="150" as="geometry" />
+        </mxCell>
+        <mxCell id="obj-5-hdr" value="Flat (flat5)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#15803d;strokeColor=#14532d;fontColor=#ffffff;fontSize=13;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="962" y="520" width="305" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="obj-5-data" value="private Data:&#10;  flat_number = 105&#10;  owner_name  = &quot;Kabir&quot;&#10;  due         = 3000" style="text;html=1;align=left;verticalAlign=top;spacingLeft=10;spacingTop=4;fillColor=#dcfce7;strokeColor=#86efac;fontSize=11;fontFamily=Courier New;fontColor=#14532d;" vertex="1" parent="1">
+          <mxGeometry x="974" y="558" width="281" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="obj-5-fn" value="public Functions:&#10;  + pay_due(amount)   + show()" style="text;html=1;align=left;verticalAlign=top;spacingLeft=10;spacingTop=4;fillColor=#eff6ff;strokeColor=#93c5fd;fontSize=11;fontFamily=Courier New;fontColor=#1e3a8a;" vertex="1" parent="1">
+          <mxGeometry x="974" y="622" width="281" height="38" as="geometry" />
+        </mxCell>
+
+        <!-- Benefit Callout (Right Side) -->
+        <mxCell id="right-note" value="&lt;b&gt;Solution (OOP Encapsulation):&lt;/b&gt;&#10;• Each &lt;b&gt;Flat&lt;/b&gt; object bundles its own data and its own functions (&lt;b&gt;pay_due&lt;/b&gt;, &lt;b&gt;show&lt;/b&gt;).&#10;• Data members are &lt;b&gt;private&lt;/b&gt;: outside code cannot write &lt;b&gt;due = -999&lt;/b&gt; or wipe all dues.&#10;• Changes happen only through validated public member functions.&#10;• Adding or removing a flat affects only one object, not three parallel arrays." style="rounded=1;whiteSpace=wrap;html=1;align=left;spacingLeft=14;spacingRight=10;fillColor=#dcfce7;strokeColor=#16a34a;strokeWidth=1.5;fontSize=12;fontColor=#14532d;" vertex="1" parent="1">
+          <mxGeometry x="795" y="710" width="640" height="135" as="geometry" />
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

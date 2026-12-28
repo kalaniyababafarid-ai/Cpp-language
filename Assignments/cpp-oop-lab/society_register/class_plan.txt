@@ -1,0 +1,76 @@
+====================================================================
+                  CLASS PLAN: Flat (C++ OOP Design)
+====================================================================
+
+Class Name: Flat
+Purpose   : Represents a single society flat with encapsulated data
+            and controlled access through member functions.
+
+--------------------------------------------------------------------
+1. DATA MEMBERS (private - protected from direct outside access)
+--------------------------------------------------------------------
+  - flat_number : int           (Stores the unique flat number, e.g., 101)
+  - owner_name  : std::string   (Stores the owner's name without spaces)
+  - due_amount  : int           (Stores monthly maintenance due in Rs.,
+                                 validated to stay >= 0)
+
+--------------------------------------------------------------------
+2. MEMBER FUNCTIONS (public - controlled interface for each Flat)
+--------------------------------------------------------------------
+  + Flat(int num, std::string owner, int due)   : constructor
+      Initializes one Flat object with a flat number, owner name,
+      and validated initial maintenance due (between 500 and 3000).
+
+  + void show() const                           : return type void
+      Displays this single Flat's number, owner name, and due amount.
+
+  + void pay_due(int amount)                    : return type void
+      Validates that amount > 0 and amount <= due_amount before
+      reducing due_amount, preventing negative or invalid balances.
+
+  + int get_due() const                         : return type int
+      Provides safe read-only access to the private due_amount.
+
+--------------------------------------------------------------------
+3. MAPPING FROM society_procedural.c TO CLASS Flat
+   (Each global array and each function from the C file appears once)
+--------------------------------------------------------------------
+
+  Global Arrays in society_procedural.c -> Replaced By
+  ------------------------------------------------------------------
+  1. flat_numbers[5]   (global int array)
+       -> private data member: int flat_number  (one per Flat object)
+
+  2. owner_names[5][30] (global 2D char array)
+       -> private data member: std::string owner_name  (one per Flat object)
+
+  3. dues[5]           (global int array)
+       -> private data member: int due_amount  (one per Flat object)
+
+  Functions in society_procedural.c -> Replaced By
+  ------------------------------------------------------------------
+  4. show_all()        (prints all 5 global arrays)
+       -> public member function: void Flat::show() const
+          (called in a loop on the array Flat flats[5])
+
+  5. pay_due(int index, int amount)  (directly updates global array)
+       -> public member function: void Flat::pay_due(int amount)
+          (called on the chosen object, e.g., flats[index].pay_due(amount),
+           with validation so due_amount cannot become negative)
+
+  6. bad_discount()    (no-parameter function that wiped all dues to 0)
+       -> REMOVED / DISALLOWED by encapsulation
+          (private due_amount cannot be modified by an outside function)
+
+  7. main()            (created direct invalid state like setting a due to -999)
+       -> driver function creating Flat flats[5] and interacting ONLY
+          through public member functions (show(), pay_due(int), get_due())
+
+--------------------------------------------------------------------
+4. WHY THIS SOLVES THE PROCEDURAL C LIMITATIONS
+--------------------------------------------------------------------
+  - No shared global data: each Flat object owns its own state.
+  - Data hiding: private members block direct unauthorized edits.
+  - Validation in one place: balance rules live inside Flat methods.
+  - Easier maintenance: one class groups data and behavior together.
+====================================================================
