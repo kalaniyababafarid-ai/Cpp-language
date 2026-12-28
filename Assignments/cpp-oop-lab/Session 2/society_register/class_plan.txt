@@ -1,0 +1,15 @@
+Class Plan: Flat
+=================
+
+Class Name:
+- Flat
+
+Data Members (all public for Session 2):
+1. flat_no (int)         - Unique flat/apartment number (e.g., 101)
+2. owner   (std::string) - Name of the flat owner
+3. due     (double)      - Current outstanding maintenance/fine due in Rs.
+
+Member Functions:
+- show()                 - Prints flat details on one line
+- pay_due(double amount) - Subtracts payment from due (never below 0)
+- add_fine(double amount)- Adds fine amount to due

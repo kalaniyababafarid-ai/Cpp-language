@@ -1,0 +1,17 @@
+========================================================================
+CLASS PLAN: Flat (Society Maintenance Register - Session 2)
+========================================================================
+
+Data Members (all public for Session 2):
+- flat_no : int          - Flat number (e.g., 101)
+- owner   : std::string  - Owner's name
+- due     : double       - Outstanding maintenance due in Rs.
+
+Member Functions (declared inside class, defined outside with Flat::):
+- void show() const
+    Prints one flat's details (flat_no, owner, due) on a single line.
+- void pay_due(double amount)
+    Subtracts a positive payment from due, clamping at 0 so due never
+    goes negative.
+- void add_fine(double amount)
+    Adds a positive fine amount to due.
