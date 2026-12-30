@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pedal Point — Bicycle Rental Management System</title>
+  <meta name="description" content="Pedal Point bicycle rental counter system (C++ OOP), MySQL 8 database, planning diagrams, and live rate calculator. TOPS Technologies M5-A1 Case Study." />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-bs-spy="scroll" data-bs-target="#mainNav" data-bs-offset="90" tabindex="0">
+
+  <!-- Navbar -->
+  <nav id="mainNav" class="navbar navbar-expand-lg navbar-dark sticky-top pp-navbar">
+    <div class="container">
+      <a class="navbar-brand fw-bold d-flex align-items-center gap-2" href="#hero">
+        <span class="pp-brand-icon"><i class="bi bi-bicycle"></i></span>
+        <span>Pedal <span class="text-pp-green-light">Point</span></span>
+      </a>
+      <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navLinks" aria-controls="navLinks" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navLinks">
+        <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1">
+          <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="#bikes">Bikes</a></li>
+          <li class="nav-item"><a class="nav-link" href="#rules">Rules</a></li>
+          <li class="nav-item"><a class="nav-link" href="#calculator">Calculator</a></li>
+          <li class="nav-item"><a class="nav-link" href="#diagrams">Diagrams</a></li>
+          <li class="nav-item"><a class="nav-link" href="#screenshots">Tests</a></li>
+          <li class="nav-item ms-lg-2 mt-2 mt-lg-0">
+            <a class="btn btn-pp-green btn-sm px-3 fw-semibold" href="https://github.com/YOUR-USERNAME/pedal-point" target="_blank" rel="noopener noreferrer">
+              <i class="bi bi-github me-1"></i>GitHub Repo
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <header id="hero" class="pp-hero text-white">
+    <div class="pp-hero-bg-art" aria-hidden="true">
+      <svg viewBox="0 0 1440 520" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="riverGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#19b372" stop-opacity="0.22"/>
+            <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.16"/>
+          </linearGradient>
+        </defs>
+        <!-- Stylized Sabarmati Riverfront skyline wave & subtle bicycle motif -->
+        <path d="M0,410 C280,350 520,460 820,395 C1090,335 1290,415 1440,375 L1440,520 L0,520 Z" fill="url(#riverGrad)"/>
+        <path d="M0,445 C320,400 620,490 980,430 C1190,395 1330,440 1440,420 L1440,520 L0,520 Z" fill="#ffffff" fill-opacity="0.06"/>
+        <!-- Large subtle geometric bicycle watermark -->
+        <g transform="translate(880, 120) scale(1.15)" stroke="#ffffff" stroke-opacity="0.14" stroke-width="10" fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="95" cy="210" r="78"/>
+          <circle cx="345" cy="210" r="78"/>
+          <path d="M95,210 L195,210 L275,115 L145,115 Z"/>
+          <path d="M195,210 L145,115"/>
+          <path d="M275,115 L345,210"/>
+          <path d="M265,92 L292,92 M275,115 L262,82 L228,82"/>
+          <path d="M126,95 L164,95"/>
+          <circle cx="195" cy="210" r="14"/>
+        </g>
+      </svg>
+    </div>
+
+    <div class="container position-relative z-1 py-5">
+      <div class="row align-items-center g-4 py-lg-4">
+        <div class="col-lg-7">
+          <span class="badge rounded-pill pp-hero-badge mb-3">
+            <i class="bi bi-award me-1"></i> TOPS Technologies · M5-A1 Case Study
+          </span>
+          <h1 class="display-4 fw-bold lh-sm mb-3">
+            Ride Ahmedabad with <span class="text-pp-green-light">Pedal Point</span>
+          </h1>
+          <p class="lead text-white-75 mb-4">
+            A complete bicycle rental counter system built for Mr. Kunal Vyas near the Sabarmati Riverfront — combining a polymorphic <strong>C++ OOP</strong> billing engine, a <strong>MySQL 8</strong> relational database, UML planning diagrams, and this responsive project showcase.
+          </p>
+          <div class="d-flex flex-wrap gap-2">
+            <a href="#bikes" class="btn btn-pp-green btn-lg px-4 fw-semibold">
+              <i class="bi bi-bicycle me-2"></i>Explore Fleet
+            </a>
+            <a href="#calculator" class="btn btn-outline-light btn-lg px-4 fw-semibold">
+              <i class="bi bi-calculator me-2"></i>Try Estimator
+            </a>
+          </div>
+          <div class="row g-3 mt-4 pt-2 pp-stats">
+            <div class="col-4 col-sm-auto">
+              <div class="pp-stat-pill">
+                <div class="h4 fw-bold mb-0">6</div>
+                <small>Bikes (101–106)</small>
+              </div>
+            </div>
+            <div class="col-4 col-sm-auto">
+              <div class="pp-stat-pill">
+                <div class="h4 fw-bold mb-0">T1–T8</div>
+                <small>C++ Verified</small>
+              </div>
+            </div>
+            <div class="col-4 col-sm-auto">
+              <div class="pp-stat-pill">
+                <div class="h4 fw-bold mb-0">D1–D5</div>
+                <small>MySQL 8 Ready</small>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-5">
+          <div class="pp-hero-card p-4">
+            <div class="d-flex align-items-center justify-content-between mb-3">
+              <span class="fw-bold text-white"><i class="bi bi-stack me-2 text-pp-green-light"></i>Project Stack</span>
+              <span class="badge bg-success-subtle text-success-emphasis">M1 · M2 · M4 · M5</span>
+            </div>
+            <div class="vstack gap-2 small">
+              <div class="pp-stack-row"><i class="bi bi-kanban text-info"></i><span><strong>Planning:</strong> Kanban Board, UML Class &amp; ER Diagrams</span></div>
+              <div class="pp-stack-row"><i class="bi bi-cpu text-pp-green-light"></i><span><strong>Counter App:</strong> C++17 (g++ -Wall, OOP, fstream)</span></div>
+              <div class="pp-stack-row"><i class="bi bi-database text-warning"></i><span><strong>Database:</strong> MySQL 8 (View, Procedures, Trigger)</span></div>
+              <div class="pp-stack-row"><i class="bi bi-window text-info"></i><span><strong>Showcase:</strong> Bootstrap 5 · Responsive (360/768/1200px)</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- About / Client Problem Section -->
+  <section id="about" class="py-5 bg-white">
+    <div class="container py-lg-3">
+      <div class="row g-4 align-items-stretch">
+        <div class="col-lg-6">
+          <span class="pp-eyebrow">Section A · The Client Problem</span>
+          <h2 class="fw-bold text-pp-blue mt-1 mb-3">Replacing Guesswork at Sabarmati Riverfront</h2>
+          <p class="text-secondary mb-3">
+            Mr. Kunal Vyas runs <strong>Pedal Point</strong>, a busy bicycle rental near the Sabarmati Riverfront in Ahmedabad offering city bikes, geared bikes, and kids' bikes by the day.
+          </p>
+          <p class="text-secondary mb-4">
+            Previously, rentals were written in a paper register — causing guesswork on the 10% geared-bike discount and the kids' free-day rule, missed late-return charges, and no reliable way to know which category earns the most at month end.
+          </p>
+          <blockquote class="pp-quote mb-0">
+            <i class="bi bi-quote fs-4 text-pp-green me-1"></i>
+            "Each kind of bike is priced differently. I need a counter program that gets every bill and deposit right, and records I can ask questions of at the end of the month."
+            <footer class="small text-muted mt-2">— Mr. Kunal Vyas, Pedal Point</footer>
+          </blockquote>
+        </div>
+
+        <div class="col-lg-6">
+          <div class="row g-3 h-100">
+            <div class="col-sm-6">
+              <div class="pp-feature-card h-100 p-3">
+                <div class="pp-icon-circle bg-primary-subtle text-primary mb-2"><i class="bi bi-receipt-cutoff"></i></div>
+                <h3 class="h6 fw-bold">Exact Billing</h3>
+                <p class="small text-secondary mb-0">Polymorphic <code>charge(days)</code> enforces discounts, free days, and deposits with zero manual mistakes.</p>
+              </div>
+            </div>
+            <div class="col-sm-6">
+              <div class="pp-feature-card h-100 p-3">
+                <div class="pp-icon-circle bg-success-subtle text-success mb-2"><i class="bi bi-clock-history"></i></div>
+                <h3 class="h6 fw-bold">Late Fee Tracking</h3>
+                <p class="small text-secondary mb-0">Returns automatically compute extra days, late fees, and deposit refunds while freeing the bike.</p>
+              </div>
+            </div>
+            <div class="col-sm-6">
+              <div class="pp-feature-card h-100 p-3">
+                <div class="pp-icon-circle bg-info-subtle text-info-emphasis mb-2"><i class="bi bi-file-earmark-text"></i></div>
+                <h3 class="h6 fw-bold">Persistent Counter</h3>
+                <p class="small text-secondary mb-0"><code>items.txt</code> and <code>rentals.txt</code> save state via <code>fstream</code> so rental IDs continue after restart.</p>
+              </div>
+            </div>
+            <div class="col-sm-6">
+              <div class="pp-feature-card h-100 p-3">
+                <div class="pp-icon-circle bg-warning-subtle text-warning-emphasis mb-2"><i class="bi bi-bar-chart-line"></i></div>
+                <h3 class="h6 fw-bold">Monthly Insights</h3>
+                <p class="small text-secondary mb-0">MySQL 8 procedures, views, transactions, and triggers prevent double-booking and summarize revenue.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Bike Categories Section -->
+  <section id="bikes" class="py-5 pp-section-soft">
+    <div class="container py-lg-3">
+      <div class="text-center max-w-680 mx-auto mb-5">
+        <span class="pp-eyebrow">Our Fleet · 3 Categories</span>
+        <h2 class="fw-bold text-pp-blue mt-1">Choose Your Ride</h2>
+        <p class="text-secondary mb-0">Six well-maintained bicycles across three classes, each mapped to a C++ derived class overriding <code>charge(days)</code>.</p>
+      </div>
+
+      <div class="row g-4">
+        <!-- City Bike -->
+        <div class="col-md-6 col-lg-4">
+          <div class="card pp-bike-card h-100 border-0 shadow-sm">
+            <div class="pp-card-top pp-top-blue text-white p-4">
+              <div class="d-flex justify-content-between align-items-start">
+                <span class="badge bg-white text-primary fw-bold">Type 1</span>
+                <i class="bi bi-bicycle fs-2 opacity-75"></i>
+              </div>
+              <h3 class="h4 fw-bold mt-3 mb-1">City Bike</h3>
+              <p class="small mb-0 opacity-90">Smooth daily rides along the riverfront</p>
+            </div>
+            <div class="card-body p-4 d-flex flex-column">
+              <div class="d-flex align-items-baseline gap-1 mb-3">
+                <span class="h2 fw-bold text-pp-blue mb-0">Rs. 150</span>
+                <span class="text-secondary">/ day</span>
+              </div>
+              <ul class="list-unstyled small vstack gap-2 mb-4">
+                <li><i class="bi bi-shield-check text-success me-2"></i>Refundable Deposit: <strong>Rs. 500</strong></li>
+                <li><i class="bi bi-calendar-check text-primary me-2"></i>Max Rental: <strong>7 days</strong></li>
+                <li><i class="bi bi-exclamation-circle text-danger me-2"></i>Late Fee: <strong>Rs. 300 / extra day</strong></li>
+                <li><i class="bi bi-tag text-secondary me-2"></i>Discount: Standard daily rate</li>
+              </ul>
+              <div class="mt-auto pt-3 border-top">
+                <div class="small fw-semibold text-muted mb-2">Available Models</div>
+                <div class="d-flex flex-wrap gap-2">
+                  <span class="badge bg-primary-subtle text-primary-emphasis px-3 py-2">101 Roadster</span>
+                  <span class="badge bg-primary-subtle text-primary-emphasis px-3 py-2">102 Breeze</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Geared Bike -->
+        <div class="col-md-6 col-lg-4">
+          <div class="card pp-bike-card h-100 border-0 shadow-sm pp-card-featured">
+            <div class="pp-card-top pp-top-teal text-white p-4">
+              <div class="d-flex justify-content-between align-items-start">
+                <span class="badge bg-white text-dark fw-bold">Type 2 · Popular</span>
+                <i class="bi bi-speedometer2 fs-2 opacity-75"></i>
+              </div>
+              <h3 class="h4 fw-bold mt-3 mb-1">Geared Bike</h3>
+              <p class="small mb-0 opacity-90">Multi-speed rides for longer adventures</p>
+            </div>
+            <div class="card-body p-4 d-flex flex-column">
+              <div class="d-flex align-items-baseline gap-1 mb-3">
+                <span class="h2 fw-bold text-pp-blue mb-0">Rs. 250</span>
+                <span class="text-secondary">/ day</span>
+              </div>
+              <ul class="list-unstyled small vstack gap-2 mb-4">
+                <li><i class="bi bi-shield-check text-success me-2"></i>Refundable Deposit: <strong>Rs. 1,000</strong></li>
+                <li><i class="bi bi-calendar-check text-primary me-2"></i>Max Rental: <strong>10 days</strong></li>
+                <li><i class="bi bi-exclamation-circle text-danger me-2"></i>Late Fee: <strong>Rs. 400 / extra day</strong></li>
+                <li><i class="bi bi-percent text-success me-2"></i>Offer: <strong>10% off for 5+ days</strong></li>
+              </ul>
+              <div class="mt-auto pt-3 border-top">
+                <div class="small fw-semibold text-muted mb-2">Available Models</div>
+                <div class="d-flex flex-wrap gap-2">
+                  <span class="badge bg-info-subtle text-info-emphasis px-3 py-2">103 Ridge</span>
+                  <span class="badge bg-info-subtle text-info-emphasis px-3 py-2">104 Trail</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Kids Bike -->
+        <div class="col-md-6 col-lg-4 mx-md-auto mx-lg-0">
+          <div class="card pp-bike-card h-100 border-0 shadow-sm">
+            <div class="pp-card-top pp-top-green text-white p-4">
+              <div class="d-flex justify-content-between align-items-start">
+                <span class="badge bg-white text-success fw-bold">Type 3</span>
+                <i class="bi bi-emoji-smile fs-2 opacity-75"></i>
+              </div>
+              <h3 class="h4 fw-bold mt-3 mb-1">Kids Bike</h3>
+              <p class="small mb-0 opacity-90">Safe, lightweight fun for young riders</p>
+            </div>
+            <div class="card-body p-4 d-flex flex-column">
+              <div class="d-flex align-items-baseline gap-1 mb-3">
+                <span class="h2 fw-bold text-pp-blue mb-0">Rs. 100</span>
+                <span class="text-secondary">/ day</span>
+              </div>
+              <ul class="list-unstyled small vstack gap-2 mb-4">
+                <li><i class="bi bi-shield-check text-success me-2"></i>Refundable Deposit: <strong>Rs. 300</strong></li>
+                <li><i class="bi bi-calendar-check text-primary me-2"></i>Max Rental: <strong>7 days</strong></li>
+                <li><i class="bi bi-exclamation-circle text-danger me-2"></i>Late Fee: <strong>Rs. 150 / extra day</strong></li>
+                <li><i class="bi bi-gift text-success me-2"></i>Offer: <strong>Every 3rd day FREE</strong></li>
+              </ul>
+              <div class="mt-auto pt-3 border-top">
+                <div class="small fw-semibold text-muted mb-2">Available Models</div>
+                <div class="d-flex flex-wrap gap-2">
+                  <span class="badge bg-success-subtle text-success-emphasis px-3 py-2">105 Sparky</span>
+                  <span class="badge bg-success-subtle text-success-emphasis px-3 py-2">106 Tiny</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Business Rules Table -->
+  <section id="rules" class="py-5 bg-white">
+    <div class="container py-lg-3">
+      <div class="text-center max-w-680 mx-auto mb-4">
+        <span class="pp-eyebrow">Pricing Policy</span>
+        <h2 class="fw-bold text-pp-blue mt-1">Business Rules &amp; Validation</h2>
+        <p class="text-secondary mb-0">Enforced identically across the C++ counter program and rental calculator.</p>
+      </div>
+      <div class="table-responsive rounded-4 shadow-sm border">
+        <table class="table table-hover align-middle mb-0">
+          <thead class="pp-table-head text-white">
+            <tr>
+              <th>Type</th>
+              <th>Bikes</th>
+              <th>Daily Rate</th>
+              <th>Deposit</th>
+              <th>Max Days</th>
+              <th>Special Rule</th>
+              <th>Late Fee</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="badge bg-primary-subtle text-primary-emphasis">1 · City Bike</span></td>
+              <td>101 Roadster, 102 Breeze</td>
+              <td class="fw-semibold">Rs. 150.00</td>
+              <td>Rs. 500.00</td>
+              <td>7 days</td>
+              <td>Standard flat rate</td>
+              <td>Rs. 300.00 / extra day</td>
+            </tr>
+            <tr>
+              <td><span class="badge bg-info-subtle text-info-emphasis">2 · Geared Bike</span></td>
+              <td>103 Ridge, 104 Trail</td>
+              <td class="fw-semibold">Rs. 250.00</td>
+              <td>Rs. 1,000.00</td>
+              <td>10 days</td>
+              <td><strong class="text-success">10% off</strong> for 5+ days</td>
+              <td>Rs. 400.00 / extra day</td>
+            </tr>
+            <tr>
+              <td><span class="badge bg-success-subtle text-success-emphasis">3 · Kids Bike</span></td>
+              <td>105 Sparky, 106 Tiny</td>
+              <td class="fw-semibold">Rs. 100.00</td>
+              <td>Rs. 300.00</td>
+              <td>7 days</td>
+              <td><strong class="text-success">Every 3rd day FREE</strong></td>
+              <td>Rs. 150.00 / extra day</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="row g-3 mt-3 small text-secondary">
+        <div class="col-md-4"><i class="bi bi-check-circle-fill text-success me-1"></i> Accepts only item codes <strong>101–106</strong> and menu options <strong>1–6</strong>.</div>
+        <div class="col-md-4"><i class="bi bi-check-circle-fill text-success me-1"></i> Rejects already-rented bikes and days exceeding category limits.</div>
+        <div class="col-md-4"><i class="bi bi-check-circle-fill text-success me-1"></i> Requires a valid <strong>10-digit phone number</strong> for every rental.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Estimator Section -->
+  <section id="calculator" class="py-5 pp-section-soft">
+    <div class="container py-lg-3">
+      <div class="row g-4 align-items-center">
+        <div class="col-lg-5">
+          <span class="pp-eyebrow">Live Demo</span>
+          <h2 class="fw-bold text-pp-blue mt-1 mb-3">Interactive Bill &amp; Refund Estimator</h2>
+          <p class="text-secondary mb-3">
+            Test Pedal Point's exact C++ billing formulas right in your browser. Try the PDF cases: City 3 days (Rs. 950), Geared 5 days (Rs. 2,125), Kids 3 days (Rs. 500), or Geared returned after 7 days (late fee Rs. 800, refund Rs. 200).
+          </p>
+          <div class="d-flex flex-wrap gap-2">
+            <button type="button" class="btn btn-outline-primary btn-sm preset-btn" data-type="city" data-days="3" data-actual="3">T1: City 3d</button>
+            <button type="button" class="btn btn-outline-primary btn-sm preset-btn" data-type="geared" data-days="5" data-actual="7">T2 + T6: Geared 5d/7d</button>
+            <button type="button" class="btn btn-outline-success btn-sm preset-btn" data-type="kids" data-days="3" data-actual="3">T3: Kids 3d</button>
+          </div>
+        </div>
+        <div class="col-lg-7">
+          <div class="card border-0 shadow-sm rounded-4 p-4">
+            <div class="row g-3">
+              <div class="col-sm-4">
+                <label for="calcType" class="form-label small fw-semibold">Bike Type</label>
+                <select id="calcType" class="form-select">
+                  <option value="city">City Bike (Rs. 150/d)</option>
+                  <option value="geared" selected>Geared Bike (Rs. 250/d)</option>
+                  <option value="kids">Kids Bike (Rs. 100/d)</option>
+                </select>
+              </div>
+              <div class="col-6 col-sm-4">
+                <label for="calcDays" class="form-label small fw-semibold">Booked Days</label>
+                <input id="calcDays" type="number" class="form-control" min="1" max="15" value="5" />
+              </div>
+              <div class="col-6 col-sm-4">
+                <label for="calcActual" class="form-label small fw-semibold">Actual Return Days</label>
+                <input id="calcActual" type="number" class="form-control" min="1" max="20" value="7" />
+              </div>
+            </div>
+
+            <div id="calcAlert" class="alert alert-danger py-2 px-3 small mt-3 mb-0 d-none" role="alert"></div>
+
+            <div id="calcOutput" class="row g-3 mt-2 pt-3 border-top text-center">
+              <div class="col-6 col-md-3">
+                <div class="pp-mini-stat">
+                  <small class="text-muted d-block">Rental Charge</small>
+                  <strong id="outCharge" class="text-pp-blue fs-5">Rs. 1125.00</strong>
+                </div>
+              </div>
+              <div class="col-6 col-md-3">
+                <div class="pp-mini-stat">
+                  <small class="text-muted d-block">Pay Now (+Dep)</small>
+                  <strong id="outPayNow" class="text-success fs-5">Rs. 2125.00</strong>
+                </div>
+              </div>
+              <div class="col-6 col-md-3">
+                <div class="pp-mini-stat">
+                  <small class="text-muted d-block">Late Fee</small>
+                  <strong id="outLateFee" class="text-danger fs-5">Rs. 800.00</strong>
+                </div>
+              </div>
+              <div class="col-6 col-md-3">
+                <div class="pp-mini-stat">
+                  <small class="text-muted d-block">Deposit Refund</small>
+                  <strong id="outRefund" class="text-dark fs-5">Rs. 200.00</strong>
+                </div>
+              </div>
+              <div class="col-12">
+                <div id="outNote" class="small text-secondary text-start bg-light rounded-3 px-3 py-2"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Planning Diagrams Section -->
+  <section id="diagrams" class="py-5 bg-white">
+    <div class="container py-lg-3">
+      <div class="text-center max-w-680 mx-auto mb-5">
+        <span class="pp-eyebrow">Requirement R1 · Planning</span>
+        <h2 class="fw-bold text-pp-blue mt-1">Architecture &amp; Planning Diagrams</h2>
+        <p class="text-secondary mb-0">Click any diagram to open a larger view.</p>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-lg-6">
+          <div class="card pp-diagram-card h-100 border-0 shadow-sm">
+            <div class="card-header bg-white border-0 pt-4 px-4 pb-2 d-flex justify-content-between align-items-center">
+              <h3 class="h5 fw-bold text-pp-blue mb-0"><i class="bi bi-diagram-3 me-2 text-primary"></i>UML Class Diagram</h3>
+              <span class="badge bg-primary-subtle text-primary-emphasis">R1 &amp; R2</span>
+            </div>
+            <div class="card-body px-4 pb-4">
+              <button type="button" class="btn p-0 border-0 w-100 pp-zoom-trigger" data-img="planning/class-diagram.png" data-title="UML Class Diagram — Bike Hierarchy">
+                <img src="planning/class-diagram.png" alt="Pedal Point UML Class Diagram showing abstract Bike base class and CityBike, GearedBike, KidsBike derived classes" class="img-fluid rounded-3 border" loading="lazy" />
+              </button>
+              <p class="small text-secondary mt-3 mb-0">Abstract base class <code>Bike</code> with private fields, validated setters, pure virtual <code>charge(days)</code>, and virtual <code>show()</code>; inherited by <code>CityBike</code>, <code>GearedBike</code>, and <code>KidsBike</code> inside <code>Bike* items[6]</code>.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-6">
+          <div class="card pp-diagram-card h-100 border-0 shadow-sm">
+            <div class="card-header bg-white border-0 pt-4 px-4 pb-2 d-flex justify-content-between align-items-center">
+              <h3 class="h5 fw-bold text-pp-blue mb-0"><i class="bi bi-database-gear me-2 text-success"></i>ER Diagram (rental_db)</h3>
+              <span class="badge bg-success-subtle text-success-emphasis">R1 &amp; R6</span>
+            </div>
+            <div class="card-body px-4 pb-4">
+              <button type="button" class="btn p-0 border-0 w-100 pp-zoom-trigger" data-img="planning/er-diagram.png" data-title="ER Diagram — MySQL 8 rental_db Schema">
+                <img src="planning/er-diagram.png" alt="Pedal Point ER Diagram with customers, rentals, and items tables and one-to-many relationships" class="img-fluid rounded-3 border" loading="lazy" />
+              </button>
+              <p class="small text-secondary mt-3 mb-0">Normalized three-table MySQL 8 schema (<code>customers</code>, <code>items</code>, <code>rentals</code>) with PK/FK constraints, <code>DECIMAL(10,2)</code> currency fields, <code>AUTO_INCREMENT</code> IDs, and one-to-many relationships.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-12">
+          <div class="card pp-diagram-card border-0 shadow-sm">
+            <div class="card-header bg-white border-0 pt-4 px-4 pb-2 d-flex flex-wrap gap-2 justify-content-between align-items-center">
+              <h3 class="h5 fw-bold text-pp-blue mb-0"><i class="bi bi-kanban me-2 text-info-emphasis"></i>Project Kanban Board</h3>
+              <span class="badge bg-info-subtle text-info-emphasis">8 User Stories</span>
+            </div>
+            <div class="card-body px-4 pb-4">
+              <button type="button" class="btn p-0 border-0 w-100 pp-zoom-trigger" data-img="planning/kanban-board.png" data-title="Project Kanban Board — 8 User Stories">
+                <img src="planning/kanban-board.png" alt="Pedal Point Kanban Board with 8 user stories across project columns" class="img-fluid rounded-3 border" loading="lazy" />
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Test Results & Screenshots Section -->
+  <section id="screenshots" class="py-5 pp-section-soft">
+    <div class="container py-lg-3">
+      <div class="text-center max-w-680 mx-auto mb-5">
+        <span class="pp-eyebrow">Verification Evidence</span>
+        <h2 class="fw-bold text-pp-blue mt-1">Program Tests (T1–T8) &amp; Database Checks (D1–D5)</h2>
+        <p class="text-secondary mb-0">Authentic outputs captured from the compiled C++ program (<code>g++ -Wall -Wextra -std=c++17</code>, zero warnings).</p>
+      </div>
+
+      <!-- C++ Program Test Screenshots -->
+      <div class="row g-4 mb-5">
+        <div class="col-lg-4">
+          <div class="card h-100 border-0 shadow-sm rounded-4 overflow-hidden">
+            <button type="button" class="btn p-0 border-0 text-start pp-zoom-trigger" data-img="screenshots/program-tests/t1-t3-new-rentals.png" data-title="C++ Tests T1–T3: New Rental Receipts">
+              <img src="screenshots/program-tests/t1-t3-new-rentals.png" alt="Actual terminal output of C++ tests T1, T2, and T3 showing rental receipts for Aman, Bela, and Chirag" class="img-fluid w-100" loading="lazy" />
+            </button>
+            <div class="card-body">
+              <h3 class="h6 fw-bold text-pp-blue">T1–T3 · New Rentals &amp; Pricing</h3>
+              <p class="small text-secondary mb-0">Actual receipts: Aman Rs. 450/950, Bela Rs. 1125/2125 (10% off), Chirag Rs. 200/500 (3rd day free).</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-4">
+          <div class="card h-100 border-0 shadow-sm rounded-4 overflow-hidden">
+            <button type="button" class="btn p-0 border-0 text-start pp-zoom-trigger" data-img="screenshots/program-tests/t4-t6-validation-return.png" data-title="C++ Tests T4–T6: Rejections & Return Summary">
+              <img src="screenshots/program-tests/t4-t6-validation-return.png" alt="Actual terminal output of C++ tests T4, T5 rejections and T6 return late fee summary" class="img-fluid w-100" loading="lazy" />
+            </button>
+            <div class="card-body">
+              <h3 class="h6 fw-bold text-pp-blue">T4–T6 · Rejections &amp; Late Return</h3>
+              <p class="small text-secondary mb-0">Rejects rented item 101 and 8-day city bike; return #2 charges Rs. 800 late fee, refund Rs. 200.</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-4">
+          <div class="card h-100 border-0 shadow-sm rounded-4 overflow-hidden">
+            <button type="button" class="btn p-0 border-0 text-start pp-zoom-trigger" data-img="screenshots/program-tests/t7-t8-search-report-restart.png" data-title="C++ Tests T7–T8: Search, Report & Restart">
+              <img src="screenshots/program-tests/t7-t8-search-report-restart.png" alt="Actual terminal output of C++ tests T7 search type 2, T8 rental report, save and restart persistence" class="img-fluid w-100" loading="lazy" />
+            </button>
+            <div class="card-body">
+              <h3 class="h6 fw-bold text-pp-blue">T7–T8 · Report &amp; Persistence</h3>
+              <p class="small text-secondary mb-0">Type 2 shows 103 &amp; 104 available; 2 of 6 out, Rs. 1775 charges, Rs. 800 late fees, next ID 4 persisted.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Summary Tables -->
+      <div class="row g-4">
+        <div class="col-lg-6">
+          <div class="card border-0 shadow-sm rounded-4 h-100">
+            <div class="card-header bg-white border-0 pt-4 px-4 pb-2 d-flex justify-content-between align-items-center">
+              <h3 class="h5 fw-bold text-pp-blue mb-0">C++ Program Checklist (T1–T8)</h3>
+              <span class="badge bg-success">8 / 8 Passed</span>
+            </div>
+            <div class="card-body px-4 pb-4 pt-2">
+              <div class="table-responsive">
+                <table class="table table-sm align-middle small mb-0">
+                  <thead><tr><th>ID</th><th>Scenario</th><th>Verified Result</th></tr></thead>
+                  <tbody>
+                    <tr><td class="fw-bold">T1</td><td>101, 3d, Aman</td><td>Charge Rs. 450.00 · Pay Rs. 950.00</td></tr>
+                    <tr><td class="fw-bold">T2</td><td>103, 5d, Bela</td><td>Charge Rs. 1125.00 · Pay Rs. 2125.00</td></tr>
+                    <tr><td class="fw-bold">T3</td><td>105, 3d, Chirag</td><td>Charge Rs. 200.00 · Pay Rs. 500.00</td></tr>
+                    <tr><td class="fw-bold">T4</td><td>101 again</td><td>Rejected (out on rental 1)</td></tr>
+                    <tr><td class="fw-bold">T5</td><td>102, 8 days</td><td>Rejected (city max 7 days)</td></tr>
+                    <tr><td class="fw-bold">T6</td><td>Return #2, 7d</td><td>Late Rs. 800.00 · Refund Rs. 200.00</td></tr>
+                    <tr><td class="fw-bold">T7</td><td>Search type 2</td><td>103 Ridge &amp; 104 Trail available</td></tr>
+                    <tr><td class="fw-bold">T8</td><td>Report + restart</td><td>2/6 out, Rs. 1775, Rs. 800, next ID 4</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-6">
+          <div class="card border-0 shadow-sm rounded-4 h-100">
+            <div class="card-header bg-white border-0 pt-4 px-4 pb-2 d-flex justify-content-between align-items-center">
+              <h3 class="h5 fw-bold text-pp-blue mb-0">MySQL 8 Checks (D1–D5)</h3>
+              <span class="badge bg-warning text-dark">Pending Workbench Run</span>
+            </div>
+            <div class="card-body px-4 pb-4 pt-2">
+              <div class="table-responsive">
+                <table class="table table-sm align-middle small mb-3">
+                  <thead><tr><th>ID</th><th>Check</th><th>Expected MySQL Result</th></tr></thead>
+                  <tbody>
+                    <tr><td class="fw-bold">D1</td><td><code>monthly_summary(7, 2026)</code></td><td>City 1/750 · Geared 1/500 · Kids 2/400 · Total 1650</td></tr>
+                    <tr><td class="fw-bold">D2</td><td><code>rental_details</code> cust 2</td><td>Rentals 7, 3, 2 · Total Rs. 1600.00</td></tr>
+                    <tr><td class="fw-bold">D3</td><td>Above average subquery</td><td>Avg Rs. 425.00 · Rentals 2, 4, 5, 7</td></tr>
+                    <tr><td class="fw-bold">D4</td><td><code>LEFT JOIN</code> no rentals</td><td>Disha only</td></tr>
+                    <tr><td class="fw-bold">D5</td><td><code>new_rental(...)</code> × 2</td><td>1st adds #9 (102 unavail); 2nd rolls back</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="alert alert-light border small mb-0">
+                <i class="bi bi-info-circle text-primary me-1"></i>
+                <strong>Run Order:</strong> <code>schema.sql</code> → <code>queries.sql</code> → <code>programs.sql</code> in MySQL 8 Workbench. D1–D5 relational math was cross-checked with SQLite; live MySQL Workbench screenshots remain to be captured locally where MySQL 8 is installed.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="pp-footer text-white pt-5 pb-4">
+    <div class="container">
+      <div class="row g-4 pb-4 border-bottom border-white border-opacity-15">
+        <div class="col-md-5">
+          <div class="d-flex align-items-center gap-2 mb-2">
+            <span class="pp-brand-icon"><i class="bi bi-bicycle"></i></span>
+            <span class="h5 fw-bold mb-0">Pedal <span class="text-pp-green-light">Point</span></span>
+          </div>
+          <p class="small text-white-50 mb-0">
+            Bicycle Rental Management System built for the TOPS Technologies Software Engineering Case Study (M5-A1).
+          </p>
+        </div>
+        <div class="col-md-4">
+          <h3 class="h6 fw-bold mb-2">Location &amp; Contact</h3>
+          <p class="small text-white-50 mb-1"><i class="bi bi-geo-alt me-2 text-pp-green-light"></i>Sabarmati Riverfront, Ahmedabad, Gujarat</p>
+          <p class="small text-white-50 mb-1"><i class="bi bi-person me-2 text-pp-green-light"></i>Client: Mr. Kunal Vyas</p>
+          <p class="small text-white-50 mb-0"><i class="bi bi-telephone me-2 text-pp-green-light"></i>+91 98765 43210 (sample test contact)</p>
+        </div>
+        <div class="col-md-3">
+          <h3 class="h6 fw-bold mb-2">Project Links</h3>
+          <ul class="list-unstyled small vstack gap-1 mb-0">
+            <li><a href="https://github.com/YOUR-USERNAME/pedal-point" target="_blank" rel="noopener noreferrer" class="text-white-50 text-decoration-none hover-white"><i class="bi bi-github me-1"></i>GitHub Repository</a></li>
+            <li><a href="#diagrams" class="text-white-50 text-decoration-none hover-white"><i class="bi bi-diagram-3 me-1"></i>Planning Diagrams</a></li>
+            <li><a href="#screenshots" class="text-white-50 text-decoration-none hover-white"><i class="bi bi-terminal me-1"></i>Test Verification</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 pt-3 small text-white-50">
+        <span>© 2026 Pedal Point · TOPS Technologies M5-A1 Portfolio Project</span>
+        <span>Built with Bootstrap 5, C++17 &amp; MySQL 8</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Image Zoom Modal -->
+  <div class="modal fade" id="imageModal" tabindex="-1" aria-labelledby="imageModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-xl modal-dialog-centered">
+      <div class="modal-content border-0 shadow-lg rounded-4 overflow-hidden">
+        <div class="modal-header pp-navbar text-white border-0">
+          <h5 class="modal-title fs-6 fw-bold" id="imageModalLabel">Preview</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body bg-light text-center p-2 p-md-3">
+          <img id="modalImage" src="" alt="" class="img-fluid rounded-2" />
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,282 @@
+/* =============================================================
+   Pedal Point — Custom Styles (Blue, White & Green Theme)
+   Responsive breakpoints verified at 360px, 768px, and 1200px
+   ============================================================= */
+
+:root {
+  --pp-blue-dark: #0a2e5c;
+  --pp-blue: #0e4a92;
+  --pp-teal: #0d7a8a;
+  --pp-green: #129456;
+  --pp-green-hover: #0e7c47;
+  --pp-green-light: #4ce39a;
+  --pp-bg-soft: #f2f7fb;
+  --pp-text: #18273e;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  color: var(--pp-text);
+  overflow-x: hidden;
+}
+
+.text-pp-blue {
+  color: var(--pp-blue-dark);
+}
+
+.text-pp-green {
+  color: var(--pp-green);
+}
+
+.text-pp-green-light {
+  color: var(--pp-green-light);
+}
+
+.text-white-75 {
+  color: rgba(255, 255, 255, 0.86);
+}
+
+.max-w-680 {
+  max-width: 680px;
+}
+
+/* Navbar */
+.pp-navbar {
+  background: linear-gradient(90deg, var(--pp-blue-dark), var(--pp-blue));
+  box-shadow: 0 4px 16px rgba(10, 46, 92, 0.18);
+}
+
+.pp-brand-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: rgba(76, 227, 154, 0.18);
+  color: var(--pp-green-light);
+  font-size: 1.15rem;
+}
+
+.btn-pp-green {
+  background-color: var(--pp-green);
+  border-color: var(--pp-green);
+  color: #fff;
+}
+
+.btn-pp-green:hover,
+.btn-pp-green:focus {
+  background-color: var(--pp-green-hover);
+  border-color: var(--pp-green-hover);
+  color: #fff;
+}
+
+/* Hero Section */
+.pp-hero {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(125deg, #072852 0%, #0b518c 55%, #0e7c59 100%);
+  min-height: 480px;
+  display: flex;
+  align-items: center;
+}
+
+.pp-hero-bg-art {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.pp-hero-bg-art svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.pp-hero-badge {
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  color: #fff;
+  font-weight: 600;
+  padding: 0.45rem 0.9rem;
+}
+
+.pp-stat-pill {
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 12px;
+  padding: 0.65rem 1rem;
+  backdrop-filter: blur(4px);
+}
+
+.pp-stat-pill small {
+  display: block;
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 0.72rem;
+}
+
+.pp-hero-card {
+  background: rgba(7, 35, 68, 0.56);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 18px;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.18);
+}
+
+.pp-stack-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  padding: 0.55rem 0.7rem;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.08);
+  color: rgba(255, 255, 255, 0.92);
+}
+
+/* Section Helpers */
+.pp-eyebrow {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--pp-green);
+}
+
+.pp-section-soft {
+  background-color: var(--pp-bg-soft);
+}
+
+.pp-quote {
+  border-left: 4px solid var(--pp-green);
+  background: #f2fbf6;
+  padding: 1rem 1.25rem;
+  border-radius: 0 12px 12px 0;
+  color: #163b2a;
+  font-style: italic;
+}
+
+.pp-feature-card {
+  background: #f8fbff;
+  border: 1px solid #dfeaf5;
+  border-radius: 14px;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.pp-feature-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(14, 74, 146, 0.08);
+}
+
+.pp-icon-circle {
+  width: 42px;
+  height: 42px;
+  border-radius: 11px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+}
+
+/* Bike Category Cards */
+.pp-bike-card {
+  border-radius: 18px;
+  overflow: hidden;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.pp-bike-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 14px 30px rgba(10, 46, 92, 0.12) !important;
+}
+
+.pp-card-featured {
+  outline: 2px solid rgba(13, 122, 138, 0.35);
+}
+
+.pp-top-blue {
+  background: linear-gradient(135deg, #0e4a92, #1b72d1);
+}
+
+.pp-top-teal {
+  background: linear-gradient(135deg, #0b6675, #1291a3);
+}
+
+.pp-top-green {
+  background: linear-gradient(135deg, #0e7c47, #17a662);
+}
+
+/* Table */
+.pp-table-head th {
+  background-color: var(--pp-blue-dark);
+  border-bottom: 0;
+  font-size: 0.86rem;
+  font-weight: 600;
+  padding: 0.9rem 1rem;
+  white-space: nowrap;
+}
+
+.table td {
+  padding: 0.85rem 1rem;
+}
+
+/* Mini Stats in Calculator */
+.pp-mini-stat {
+  background: #f5f9fd;
+  border: 1px solid #dfeaf5;
+  border-radius: 12px;
+  padding: 0.65rem 0.5rem;
+}
+
+/* Diagram & Screenshot Zoom */
+.pp-diagram-card {
+  border-radius: 18px;
+  overflow: hidden;
+}
+
+.pp-zoom-trigger {
+  cursor: zoom-in;
+  display: block;
+  background: transparent;
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+
+.pp-zoom-trigger:hover {
+  opacity: 0.93;
+  transform: scale(1.006);
+}
+
+/* Footer */
+.pp-footer {
+  background: linear-gradient(135deg, #062145, #0a3c6b);
+}
+
+.hover-white:hover {
+  color: #fff !important;
+}
+
+/* Small Screen Tuning (360px mobile) */
+@media (max-width: 575.98px) {
+  .pp-hero .display-4 {
+    font-size: 2rem;
+  }
+  .pp-stat-pill {
+    padding: 0.5rem 0.6rem;
+    text-align: center;
+  }
+  .pp-stat-pill .h4 {
+    font-size: 1.05rem;
+  }
+  .pp-hero-card {
+    padding: 1.15rem !important;
+  }
+  .table th,
+  .table td {
+    padding: 0.65rem 0.7rem;
+    font-size: 0.82rem;
+  }
+}
